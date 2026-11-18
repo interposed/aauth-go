@@ -36,6 +36,7 @@ type AuthClaims struct {
 	Account     string `json:"account,omitempty"`      // the account the authorization is for (§11.11)
 	MissionS256 string `json:"mission_s256,omitempty"` // the mission it was issued under (§8)
 	Tenant      string `json:"tenant,omitempty"`       // the person's organization; (iss, tenant) names it
+	ParentAgent string `json:"parent_agent,omitempty"` // supervising agent that spawned this one (the parent_agent link); empty = top-level
 	Cnf         Cnf    `json:"cnf"`                    // the agent's key
 	// RegisteredClaims carries iss, sub, aud, jti, iat, exp.
 	jwt.RegisteredClaims
